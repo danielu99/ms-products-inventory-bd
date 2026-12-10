@@ -120,7 +120,7 @@ public interface SaleRepository extends JpaRepository<SaleEntity, Long> {
     SELECT *
     FROM venta
     WHERE fecha >= :fromDate
-      AND fecha <= :toDate
+      AND fecha < :toDate
     ORDER BY fecha DESC
     """,
             nativeQuery = true)

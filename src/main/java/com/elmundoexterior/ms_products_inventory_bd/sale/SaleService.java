@@ -13,11 +13,15 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.List;
 
 @Service
 @RequiredArgsConstructor
 public class SaleService {
+
+    private static final ZoneId BUSINESS_ZONE =
+            ZoneId.of("America/Mexico_City");
 
     private final SaleRepository saleRepository;
 
@@ -47,9 +51,15 @@ public class SaleService {
                                 new RuntimeException(
                                         "Método de pago no encontrado"));
 
+        System.out.println("JVM TimeZone: " + ZoneId.systemDefault());
+
+        System.out.println("Hora JVM: " + LocalDateTime.now());
+
+        System.out.println("Hora negocio: " + LocalDateTime.now(BUSINESS_ZONE));
+
         SaleEntity sale =
                 SaleEntity.builder()
-                        .fecha(LocalDateTime.now())
+                        .fecha(LocalDateTime.now(BUSINESS_ZONE))
                         .canalVenta(salesChannel)
                         .metodoPago(paymentMethod)
                         .facturada(request.facturada())

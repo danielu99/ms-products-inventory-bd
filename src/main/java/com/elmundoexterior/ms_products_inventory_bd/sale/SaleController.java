@@ -61,10 +61,8 @@ public class SaleController {
 
         LocalDateTime toDate =
                 LocalDate.parse(to)
-                        .atTime(
-                                23,
-                                59,
-                                59);
+                        .plusDays(1)
+                        .atStartOfDay();
 
         return saleService.getByDateRange(
                 fromDate,
